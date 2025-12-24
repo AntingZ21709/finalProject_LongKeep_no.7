@@ -1,0 +1,1526 @@
+{
+  "name": "LongKeep",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "c577e012-d4ae-4cae-bdbd-aa8857a38982",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        960,
+        3168
+      ],
+      "id": "a8f337ad-6ea9-4c3a-9561-b3fa1bcb56ca",
+      "name": "Webhook1",
+      "webhookId": "c577e012-d4ae-4cae-bdbd-aa8857a38982"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "value": "29048d9c-821b-8053-9a8a-eb1e612bd5ae",
+          "mode": "list",
+          "cachedResultName": "保存物品管理",
+          "cachedResultUrl": "https://www.notion.so/29048d9c821b80539a8aeb1e612bd5ae"
+        },
+        "simple": false,
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "name|title",
+              "title": "={{ $json.name }}"
+            },
+            {
+              "key": "type|select",
+              "selectValue": "={{ $json.type }}"
+            },
+            {
+              "key": "EXP|date",
+              "includeTime": false,
+              "date": "={{ $json.expDate }}",
+              "timezone": "Asia/Taipei"
+            },
+            {
+              "key": "status|select",
+              "selectValue": "={{ $json.status }}"
+            },
+            {
+              "key": "userId|rich_text",
+              "textContent": "={{ $json.userId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1520,
+        2848
+      ],
+      "id": "8647eba7-203e-47fd-8937-e8ad2554062f",
+      "name": "Create a database page1",
+      "credentials": {
+        "notionApi": {
+          "id": "gFNGuNYn0kWX6xFx",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "create",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "b421f881-f0ac-4ead-8694-5819bafbb18a"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "970de9fd-8d3e-4526-ae76-2e163d748b2d",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "read",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a0418a0a-d5d1-4e75-b1fd-c591a066ec55",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "error",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "4f66d9b1-501b-4372-b265-3fac58876a7a",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "update",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "805bc599-334f-4ac8-b52f-473ceeef5019",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "=unknown",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c7874146-0a88-43e1-a29b-e119d6cbe7e1",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "delete",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d3672b17-c307-46fd-96cd-a9c6822d523d",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "read_all",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        1328,
+        3088
+      ],
+      "id": "528bb5c6-9ebe-4220-85c6-2783c4396e69",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. 關鍵修正：過濾無效資料\n// 當 Notion 找不到資料但開啟 Always Output Data 時，會回傳不含 properties 的空項目\n// 我們先過濾掉沒有 properties 的項目，這樣 results 就會變回真正的空陣列\nconst results = items.filter(item => item.json && item.json.properties);\n\n// 2. 嚴格抓取 replyToken\nlet replyToken = '';\ntry {\n  const rawToken = $('DetermineInputData1').first().json.replyToken;\n  // 如果是陣列取第一個，轉字串並去空白\n  const tokenVal = Array.isArray(rawToken) ? rawToken[0] : rawToken;\n  replyToken = String(tokenVal || '').trim(); \n} catch (error) {\n  // 測試模式或抓不到時忽略\n}\n\n// 3. 準備訊息內容\nlet finalMessage = '';\n\nif (results.length === 0) {\n  // 這裡現在會正確執行了，因為空項目被濾掉了\n  finalMessage = \"📭 找不到符合的物品。\";\n} else {\n  // --- 限制筆數以免爆字數 ---\n  const limitedResults = results.slice(0, 15);\n  \n  const lines = limitedResults.map(item => {\n    const props = item.json.properties;\n    \n    // 使用 Optional Chaining (?.) 確保安全讀取\n    const name = props.name?.title?.[0]?.text?.content || '未知名稱';\n    const date = props.EXP?.date?.start || '無期限';\n    const status = props.status?.select?.name || '無狀態';\n    \n    return `🔹 ${name} | 📅 ${date} | 狀態: ${status}`;\n  });\n\n  finalMessage = `🔍 查詢結果 (顯示前 ${limitedResults.length} 筆，共 ${results.length} 筆)：\\n\\n` + lines.join(\"\\n\");\n  \n  if (results.length > 15) {\n    finalMessage += `\\n\\n...還有 ${results.length - 15} 筆資料未顯示，請縮小搜尋範圍。`;\n  }\n}\n\n// 4. 回傳\nreturn [{\n  json: {\n    message: finalMessage,\n    replyToken: replyToken\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1728,
+        3040
+      ],
+      "id": "d78b88ee-096f-42f4-aabb-4fd8fab21f6e",
+      "name": "QueryItems1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. 取得 LINE 原始資料\nconst input = items[0].json;\n// 兼容多種 n8n 接收格式\nconst body = input.body || input; \nconst event = (body.events && body.events[0]) ? body.events[0] : {};\n\n// 2. 提取基礎資訊\nconst userId = (event.source) ? event.source.userId : \"unknown_user\";\nconst replyToken = event.replyToken || \"\";\nconst rawText = (event.message && event.message.text) ? event.message.text.trim() : \"\";\n// 格式化文字（處理全形空格）\nconst text = rawText.replace(/　/g, \" \").replace(/\\s+/g, \" \");\n\nlet action = 'unknown';\nlet replyMessage = '';\nlet outputData = {};\n\n// 3. 正則表達式\nconst regexAdd = /^新增\\s+(\\S+)\\s+(\\S+)\\s+(\\S+)\\s+(\\S+)/;\nconst regexUpdate = /^修改\\s+(\\S+)\\s+(.+)/; // 分成：修改 / 關鍵字 / 剩下的所有內容\nconst regexSearch = /^查詢\\s+(\\S+)/;\nconst regexSearchAll = /^查詢全部$/;\nconst regexDelete = /^刪除\\s+(\\S+)/;\n\ntry {\n  if (text === \"\") {\n    action = 'unknown';\n  } \n  // --- 處理「新增」 ---\n  else if (regexAdd.test(text)) {\n    const match = text.match(regexAdd);\n    action = 'create';\n    // 現在有 4 個參數了：\n    // match[1] = 薯條 (名稱)\n    // match[2] = 食材 (種類)\n    // match[3] = 未使用 (狀態)\n    // match[4] = 2025-12-31 (日期)\n    outputData = { name: match[1], type: match[2], status: match[3], expDate: match[4] };\n  } \n  // --- 查詢全部 ---\n  else if (regexSearchAll.test(text)) {\n    action = 'read_all';\n    outputData = { keyword: '全部' };\n  }\n  // --- 處理「查詢」(單一關鍵字) ---\n  else if (regexSearch.test(text)) {\n    const match = text.match(regexSearch);\n    action = 'read'; // 這裡對應 Switch 裡面的 search 分支\n    outputData = { keyword: match[1] };\n  }\n  // --- 處理「刪除」 ---\n  else if (regexDelete.test(text)) {\n    const match = text.match(regexDelete);\n    action = 'delete';\n    outputData = { keyword: match[1] };\n  }\n  // --- 處理「修改」 ---\n  else if (regexUpdate.test(text)) {\n    const match = text.match(regexUpdate);\n    action = 'update';\n    \n    const keyword = match[1];      // 例如：孔雀餅乾\n    const rawValue = match[2].trim(); // 例如：名字 餅乾\n    \n    let newValue = rawValue;\n    let updateType = 'status'; // 預設修改狀態\n\n    // 精準判斷要修改的是什麼\n    if (rawValue.startsWith(\"名字\") || rawValue.startsWith(\"名稱\")) {\n      updateType = 'name';\n      newValue = rawValue.replace(/^(名字|名稱)\\s*/, \"\").trim();\n    } else if (rawValue.startsWith(\"日期\") || rawValue.startsWith(\"期限\")) {\n      updateType = 'date';\n      newValue = rawValue.replace(/^(日期|期限)\\s*/, \"\").trim();\n    } else if (rawValue.startsWith(\"狀態\")) {\n      updateType = 'status';\n      newValue = rawValue.replace(/^(狀態)\\s*/, \"\").trim();\n    } else if (/^\\d{4}-\\d{2}-\\d{2}$/.test(rawValue)) {\n      updateType = 'date';\n    }\n\n    // 這裡確保 keyword (舊名) 和 newValue (新名) 是分開的\n    outputData = { \n      keyword: keyword, \n      newValue: newValue, \n      updateType: updateType \n    };\n  }\n} catch (e) {\n  action = 'error';\n  replyMessage = \"❌ 系統解析錯誤，請稍後再試。\";\n}\n\n// 4. 如果解析失敗的處理\nif (action === 'unknown' && text !== \"\") {\n    replyMessage = `⚠️ 指令格式不正確。\\n` +\n                   `您輸入的是：${text}\\n\\n` +\n                   `💡 正確指令範例：\\n` +\n                   `• 新增 [名稱] [類型] [已使用/未使用/已過期] [期限]\\n` +\n                   `• 修改 [名稱] [名字/日期or期限/已使用or未使用or已過期] [更新內容]\\n` +\n                   `• 查詢 [名稱]\\n` +\n                   `• 查詢全部\\n` +\n                   `• 刪除 [名稱]`;\n}\n\nreturn {\n  action,\n  replyToken,\n  userId,\n  replyMessage,\n  ...outputData\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1136,
+        3168
+      ],
+      "id": "f7d3609a-3036-4039-ae2d-38c70a554729",
+      "name": "DetermineInputData1"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "value": "29048d9c-821b-8053-9a8a-eb1e612bd5ae",
+          "mode": "list",
+          "cachedResultName": "保存物品管理",
+          "cachedResultUrl": "https://www.notion.so/29048d9c821b80539a8aeb1e612bd5ae"
+        },
+        "simple": false,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "key": "name|title",
+              "condition": "contains",
+              "titleValue": "={{ $('DetermineInputData1').item.json.keyword }}"
+            },
+            {
+              "key": "userId|rich_text",
+              "condition": "equals",
+              "richTextValue": "={{ $json.userId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1520,
+        3040
+      ],
+      "id": "99704f77-403e-42fa-9fe3-81370cd251a2",
+      "name": "Get DB data2",
+      "alwaysOutputData": true,
+      "credentials": {
+        "notionApi": {
+          "id": "gFNGuNYn0kWX6xFx",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "message": "={{ $json.message }}",
+        "replyToken": "={{ $('Webhook1').item.json.body.events[0].replyToken }}"
+      },
+      "type": "n8n-nodes-linewebhook.LineMessaging",
+      "typeVersion": 1,
+      "position": [
+        1936,
+        2848
+      ],
+      "id": "1cce2255-b8f2-4ae1-8ae1-985fe3449dc4",
+      "name": "Send add successful message1",
+      "credentials": {
+        "lineMessagingAuthApi": {
+          "id": "3qqoP54rMkvHu8A3",
+          "name": "Line Messaging Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{ \"✅ 已新增 \" + $json.properties.name.title[0].text.content + \" 到 Notion！\" }}"
+      },
+      "type": "n8n-nodes-linewebhook.LineMessageNode",
+      "typeVersion": 1,
+      "position": [
+        1728,
+        2848
+      ],
+      "id": "00c684bb-bc7c-4fd0-b21c-279f8decf7c3",
+      "name": "Response text1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.line.me/v2/bot/message/reply",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer tyfl/KYFZX+uFpeQ4WjPpTaJb+K++3dQRPIHpH1aFTFUrJjdelJu6auvS32aPGcMiwfohDdQeLFpL812nQlgjHdePOqERw73OGyCUHW5kdLS79D8m5WzDpoOVYRFJOKpaIFoigRC9miv43qWOCyv6QdB04t89/1O/w1cDnyilFU="
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  {\n    \"replyToken\": $json.replyToken,\n    \"messages\": [\n      {\n        \"type\": \"text\",\n        \"text\": $json.replyMessage\n      }\n    ]\n  }\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1520,
+        3456
+      ],
+      "id": "020fd9f6-b975-42e3-9d03-9e39397b6376",
+      "name": "Create error1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.line.me/v2/bot/message/reply",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer tyfl/KYFZX+uFpeQ4WjPpTaJb+K++3dQRPIHpH1aFTFUrJjdelJu6auvS32aPGcMiwfohDdQeLFpL812nQlgjHdePOqERw73OGyCUHW5kdLS79D8m5WzDpoOVYRFJOKpaIFoigRC9miv43qWOCyv6QdB04t89/1O/w1cDnyilFU="
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  {\n    \"replyToken\": $json.replyToken,\n    \"messages\": [\n      {\n        \"type\": \"text\",\n        \"text\": $json.message\n      }\n    ]\n  }\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1936,
+        3040
+      ],
+      "id": "c486e5fc-6f6f-4325-8c84-fa13e6191445",
+      "name": "Query result1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = items;\nconst inputData = $('DetermineInputData1').first().json;\n\n// 判斷 Notion 是否真的有回傳資料 (檢查有無 id)\nconst hasResult = results.length > 0 && results[0].json.id !== undefined;\n\n// --- 狀況 1：搜尋結果為空 (例如 userId 不符或名稱不對) ---\nif (!hasResult) {\n  return [{\n    json: {\n      success: false,\n      msg: `❌ 在您的物品庫中找不到「${inputData.keyword}」。\\n\\n提示：請確認名稱正確，且該物品是由您建立的。`,\n      userId: inputData.userId // 確保傳給後面的 HTTP Request\n    }\n  }];\n}\n\n// --- 狀況 2：找到多筆 ---\nif (results.length > 1) {\n  return [{\n    json: {\n      success: false,\n      msg: `⚠️ 找到 ${results.length} 個包含「${inputData.keyword}」的物品，請提供更精確的名稱。`,\n      userId: inputData.userId\n    }\n  }];\n}\n\n// --- 狀況 3：正常找到 1 筆 ---\nconst targetItem = results[0].json;\nreturn [{\n  json: {\n    success: true,\n    pageId: targetItem.id,\n    itemName: targetItem.properties?.name?.title?.[0]?.text?.content || inputData.keyword,\n    newValue: inputData.newValue,\n    updateType: inputData.updateType,\n    userId: inputData.userId,\n    replyToken: inputData.replyToken\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1744,
+        3664
+      ],
+      "id": "0c2da67c-ec66-434c-af1f-726512705d81",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "value": "29048d9c-821b-8053-9a8a-eb1e612bd5ae",
+          "mode": "list",
+          "cachedResultName": "保存物品管理",
+          "cachedResultUrl": "https://www.notion.so/29048d9c821b80539a8aeb1e612bd5ae"
+        },
+        "simple": false,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "key": "name|title",
+              "condition": "contains",
+              "titleValue": "={{ $('DetermineInputData1').item.json.keyword }}"
+            },
+            {
+              "key": "userId|rich_text",
+              "condition": "equals",
+              "richTextValue": "={{ $json.userId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1520,
+        3664
+      ],
+      "id": "3f6c6904-d7f3-4d71-b9d8-129ba1dae673",
+      "name": "Get DB data3",
+      "alwaysOutputData": true,
+      "credentials": {
+        "notionApi": {
+          "id": "gFNGuNYn0kWX6xFx",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "68a903db-e16c-4ea6-8531-c4703e284e17",
+              "leftValue": "={{ $json.success }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1904,
+        3664
+      ],
+      "id": "b14a5de4-6e15-4cf4-b34c-07c730e0bff1",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "messages": {
+          "values": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        2560
+      ],
+      "id": "2a963a02-7884-4d96-8bef-0f1cea30b33a",
+      "name": "Message a model1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.line.me/v2/bot/message/push",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer tyfl/KYFZX+uFpeQ4WjPpTaJb+K++3dQRPIHpH1aFTFUrJjdelJu6auvS32aPGcMiwfohDdQeLFpL812nQlgjHdePOqERw73OGyCUHW5kdLS79D8m5WzDpoOVYRFJOKpaIFoigRC9miv43qWOCyv6QdB04t89/1O/w1cDnyilFU="
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"to\": $json.userId, \"messages\": [ { \"type\": \"text\", \"text\": $json.msg } ] } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2144,
+        3760
+      ],
+      "id": "2d39f052-d2f7-4307-b3ed-7d7c7f627a44",
+      "name": "Send update fail message"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5bdb8a02-b74b-4681-b789-8ec4dfaf82dc",
+                    "leftValue": "={{ $json.updateType }}",
+                    "rightValue": "status",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "6699bd73-52a7-45ed-b24b-e5e272d8c9e9",
+                    "leftValue": "={{ $json.updateType }}",
+                    "rightValue": "date",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "d7ae4ca1-ea66-49bd-9de8-5a846d4bb315",
+                    "leftValue": "={{ $json.updateType }}",
+                    "rightValue": "name",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2144,
+        3552
+      ],
+      "id": "47546ec4-9212-435f-81d8-faeecbbcf105",
+      "name": "Switch Update Type"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "value": "={{ $('Code in JavaScript1').first().json.pageId }}",
+          "mode": "id"
+        },
+        "simple": false,
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "EXP|date",
+              "includeTime": false,
+              "date": "={{ $json.newValue }}",
+              "timezone": "Asia/Taipei"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        2416,
+        3584
+      ],
+      "id": "1199a08b-b5b6-45df-b73d-766a6c3d4e86",
+      "name": "Update EXP",
+      "credentials": {
+        "notionApi": {
+          "id": "gFNGuNYn0kWX6xFx",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "value": "={{ $('Code in JavaScript1').first().json.pageId }}",
+          "mode": "id"
+        },
+        "simple": false,
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "status|select",
+              "selectValue": "={{ $json.newValue }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        2416,
+        3424
+      ],
+      "id": "1c6b5aab-f561-43f6-8cd9-1090982adcba",
+      "name": "Update Status",
+      "credentials": {
+        "notionApi": {
+          "id": "gFNGuNYn0kWX6xFx",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "value": "={{ $('Code in JavaScript1').first().json.pageId }}",
+          "mode": "id"
+        },
+        "simple": false,
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "name|title",
+              "title": "={{ $json.newValue }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        2416,
+        3744
+      ],
+      "id": "11302d00-e7b7-4f31-a6e1-a25c02a37032",
+      "name": "Update Name",
+      "credentials": {
+        "notionApi": {
+          "id": "gFNGuNYn0kWX6xFx",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.line.me/v2/bot/message/push",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer tyfl/KYFZX+uFpeQ4WjPpTaJb+K++3dQRPIHpH1aFTFUrJjdelJu6auvS32aPGcMiwfohDdQeLFpL812nQlgjHdePOqERw73OGyCUHW5kdLS79D8m5WzDpoOVYRFJOKpaIFoigRC9miv43qWOCyv6QdB04t89/1O/w1cDnyilFU="
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n{\n  \"to\": $json.properties.userId.rich_text[0].plain_text,\n  \"messages\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"成功更新！✅\\n原本的項目：\" + $('DetermineInputData1').item.json.keyword + \"\\n更新內容：\" + $('DetermineInputData1').item.json.newValue\n    }\n  ]\n}\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2688,
+        3584
+      ],
+      "id": "e2ba8eb4-1855-4b47-93a9-993bad7a4ee2",
+      "name": "Send update successful message"
+    },
+    {
+      "parameters": {
+        "operation": "archive",
+        "pageId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        }
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1888,
+        4048
+      ],
+      "id": "63298a12-d47c-4a10-8cfc-50c04b618412",
+      "name": "Archive page",
+      "credentials": {
+        "notionApi": {
+          "id": "gFNGuNYn0kWX6xFx",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.line.me/v2/bot/message/push",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer tyfl/KYFZX+uFpeQ4WjPpTaJb+K++3dQRPIHpH1aFTFUrJjdelJu6auvS32aPGcMiwfohDdQeLFpL812nQlgjHdePOqERw73OGyCUHW5kdLS79D8m5WzDpoOVYRFJOKpaIFoigRC9miv43qWOCyv6QdB04t89/1O/w1cDnyilFU="
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n{\n  \"to\": $('DetermineInputData1').item.json.userId,\n  \"messages\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"🗑️ 刪除成功！\\n已將項目：「\" + $('DetermineInputData1').item.json.keyword + \"」從清單中移除。\"\n    }\n  ]\n}\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2112,
+        4048
+      ],
+      "id": "69502e4c-4a89-42ac-8bd2-4da92dedfc4e",
+      "name": "Send delete successful message"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "value": "29048d9c-821b-8053-9a8a-eb1e612bd5ae",
+          "mode": "list",
+          "cachedResultName": "保存物品管理",
+          "cachedResultUrl": "https://www.notion.so/29048d9c821b80539a8aeb1e612bd5ae"
+        },
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "key": "name|title",
+              "condition": "equals",
+              "titleValue": "={{ $json.keyword }}"
+            },
+            {
+              "key": "userId|rich_text",
+              "condition": "equals",
+              "richTextValue": "={{ $json.userId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1456,
+        4080
+      ],
+      "id": "f15a749c-39d0-4e05-8563-8ea0286565a5",
+      "name": "Get many database pages",
+      "alwaysOutputData": true,
+      "credentials": {
+        "notionApi": {
+          "id": "gFNGuNYn0kWX6xFx",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4960f62a-f3aa-4ec2-b44b-4bf859b2f57a",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1680,
+        4080
+      ],
+      "id": "197e8846-3c28-419e-b3ee-51349ef11696",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.line.me/v2/bot/message/push",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer tyfl/KYFZX+uFpeQ4WjPpTaJb+K++3dQRPIHpH1aFTFUrJjdelJu6auvS32aPGcMiwfohDdQeLFpL812nQlgjHdePOqERw73OGyCUHW5kdLS79D8m5WzDpoOVYRFJOKpaIFoigRC9miv43qWOCyv6QdB04t89/1O/w1cDnyilFU="
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"to\": \"{{ $('DetermineInputData1').item.json.userId }}\",\n  \"messages\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"❌ 找不到您要刪除的項目：「{{ $('DetermineInputData1').item.json.keyword }}」。\\n請檢查名稱是否正確，或確認該項目是否由您建立。\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1888,
+        4208
+      ],
+      "id": "c2324190-bac0-488a-ad76-d24a3d9c8646",
+      "name": "Send delete fail message"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "value": "29048d9c-821b-8053-9a8a-eb1e612bd5ae",
+          "mode": "list",
+          "cachedResultName": "保存物品管理",
+          "cachedResultUrl": "https://www.notion.so/29048d9c821b80539a8aeb1e612bd5ae"
+        },
+        "simple": false,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "key": "userId|rich_text",
+              "condition": "equals",
+              "richTextValue": "={{ $json.userId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1520,
+        3232
+      ],
+      "id": "8cf767de-7c54-40bd-b97d-a01986ff45b7",
+      "name": "Get All Data",
+      "alwaysOutputData": true,
+      "credentials": {
+        "notionApi": {
+          "id": "gFNGuNYn0kWX6xFx",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 21
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        960,
+        4640
+      ],
+      "id": "0c9294d1-44e4-46e9-b1d3-36f114b86379",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "value": "29048d9c-821b-8053-9a8a-eb1e612bd5ae",
+          "mode": "list",
+          "cachedResultName": "保存物品管理",
+          "cachedResultUrl": "https://www.notion.so/29048d9c821b80539a8aeb1e612bd5ae"
+        },
+        "simple": false,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1168,
+        4640
+      ],
+      "id": "9d9ce41b-4862-46f3-9c17-1112ed5bdf55",
+      "name": "Get All Items for Reminder",
+      "credentials": {
+        "notionApi": {
+          "id": "gFNGuNYn0kWX6xFx",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const today = new Date();\ntoday.setHours(0, 0, 0, 0);\nconst isSunday = today.getDay() === 0;\n// const isSunday = false;\nconst users = {};\n\nfor (const item of items) {\n  const pageId = item.json.id || item.id || (item.json.properties ? item.json.id : null);\n  const props = item.json.properties;\n  \n  if (!props || !pageId) continue;\n\n  const uid =\n    props.user_id?.rich_text?.[0]?.plain_text ||\n    props.userId?.rich_text?.[0]?.plain_text;\n  \n  const name = props.name?.title?.[0]?.text?.content;\n  const expDateStr = props.EXP?.date?.start;\n  const status = props.status?.select?.name || \"未知狀態\";\n\n  if (!uid || !name || !expDateStr) continue;\n\n  if (!users[uid]) {\n    users[uid] = {\n      expiredAlert: [],\n      todayAlert: [],\n      upcomingAlert: [],\n      sundaySummary: [],\n      pageIds: new Set(),\n      expiredOnlyIds: [],\n    };\n  }\n\n  const expDate = new Date(expDateStr);\n  expDate.setHours(0, 0, 0, 0);\n  const diffTime = expDate - today;\n  const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));\n\n  let shouldTrackId = false;\n\n  // --- 判斷邏輯：只在特定關鍵時刻發送 ---\n\n  // 0. 【已經過期】：日期小於今天 (新增邏輯)\n  if (diffDays < 0) {\n    users[uid].expiredAlert.push(\n      `• ❌ ${name} [${status}] 期限：${expDateStr} (已過期 ${Math.abs(diffDays)} 天)`,\n    );\n    users[uid].expiredOnlyIds.push(pageId);\n    shouldTrackId = true;\n  }\n\n  // 1. 【當天過期】：今天就是到期日\n  if (diffDays === 0) {\n    users[uid].todayAlert.push(\n      `• 🚨 ${name} [${status}] 期限：${expDateStr} (今天到期！)`,\n    );\n    shouldTrackId = true;\n  }\n\n  // 2. 【過期前 3 天】：剛好剩下 3 天的那一天提醒一次\n  // 這樣可以確保不會每天都刷預警訊息\n  if (diffDays === 3) {\n    users[uid].upcomingAlert.push(\n      `• ⏳ ${name} [${status}] 期限：${expDateStr} (將在 3 天後過期)`,\n    );\n    shouldTrackId = true;\n  }\n\n  // 3. 【每週日總結】：列出所有物品\n  if (isSunday) {\n    users[uid].sundaySummary.push(\n      `• ${name} [${status}] (期限：${expDateStr})`,\n    );\n    shouldTrackId = true;\n  }\n\n  // 如果這則物品有觸發任何提醒，記錄它的 ID\n  if (shouldTrackId) {\n    users[uid].pageIds.add(pageId);\n  }\n}\n\nconst finalOutput = [];\nfor (const [uid, data] of Object.entries(users)) {\n  let sections = [];\n\n  // 新增：最優先顯示已過期項目\n    if (data.expiredAlert.length > 0) {\n        sections.push(`🚫 【已過期清單】\\n` + data.expiredAlert.join(\"\\n\"));\n    }\n\n  // A. 優先級 1：今天過期 (最緊急)\n  if (data.todayAlert.length > 0) {\n    sections.push(`‼️ 【過期當天提醒】\\n` + data.todayAlert.join(\"\\n\"));\n  }\n\n  // B. 優先級 2：前 3 天預警 (次要)\n  if (data.upcomingAlert.length > 0) {\n    sections.push(`⚠️ 【過期倒數提醒】\\n` + data.upcomingAlert.join(\"\\n\"));\n  }\n\n  // C. 優先級 3：每週日總結\n  if (isSunday && data.sundaySummary.length > 0) {\n    sections.push(\n      `📅 【每週庫存總結】\\n以下是目前清單內的所有項目：\\n` +\n        data.sundaySummary.join(\"\\n\"),\n    );\n  }\n\n  // 只有在滿足上述任一條件時才產生 Output，否則流程自動終止\n  if (sections.length > 0) {\n    finalOutput.push({ json: { userId: uid, message: sections.join(\"\\n\\n\"), pageIds: Array.from(data.pageIds), expiredOnlyIds: data.expiredOnlyIds } });\n  }\n}\n\nreturn finalOutput;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1376,
+        4640
+      ],
+      "id": "f2bdc694-56df-4ca2-87ca-f4e1b46bfb12",
+      "name": "Process Reminders",
+      "notesInFlow": false,
+      "executeOnce": false,
+      "alwaysOutputData": false,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.line.me/v2/bot/message/push",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer tyfl/KYFZX+uFpeQ4WjPpTaJb+K++3dQRPIHpH1aFTFUrJjdelJu6auvS32aPGcMiwfohDdQeLFpL812nQlgjHdePOqERw73OGyCUHW5kdLS79D8m5WzDpoOVYRFJOKpaIFoigRC9miv43qWOCyv6QdB04t89/1O/w1cDnyilFU="
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n{\n  \"to\": $json.userId,\n  \"messages\": [\n    {\n      \"type\": \"text\",\n      \"text\": $json.message\n    }\n  ]\n}\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1792,
+        4640
+      ],
+      "id": "091e413a-a6e7-41c7-80c1-78bdb37afa0f",
+      "name": "Send reminder message"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4c1f2ff5-7ca5-462a-9755-b65119724eae",
+              "leftValue": "={{ $json.message }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        1584,
+        4640
+      ],
+      "id": "b3676321-5cb9-48e5-ba4f-643131ca7029",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "value": "={{ $json.expiredOnlyIds }}",
+          "mode": "id"
+        },
+        "simple": false,
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "status|select",
+              "selectValue": "已過期"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1792,
+        4816
+      ],
+      "id": "412e09cc-4cd6-460b-857e-a31a29a27fb0",
+      "name": "Update a database page",
+      "credentials": {
+        "notionApi": {
+          "id": "gFNGuNYn0kWX6xFx",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "expiredOnlyIds",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1584,
+        4816
+      ],
+      "id": "9cfc7c6e-dbd7-46a4-ab5f-ab2286060177",
+      "name": "Split Out"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "DetermineInputData1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a database page1": {
+      "main": [
+        [
+          {
+            "node": "Response text1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Create a database page1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get DB data2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create error1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get DB data3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create error1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get many database pages",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get All Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QueryItems1": {
+      "main": [
+        [
+          {
+            "node": "Query result1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DetermineInputData1": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get DB data2": {
+      "main": [
+        [
+          {
+            "node": "QueryItems1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Response text1": {
+      "main": [
+        [
+          {
+            "node": "Send add successful message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get DB data3": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Switch Update Type",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send update fail message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch Update Type": {
+      "main": [
+        [
+          {
+            "node": "Update Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update EXP",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update EXP": {
+      "main": [
+        [
+          {
+            "node": "Send update successful message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Status": {
+      "main": [
+        [
+          {
+            "node": "Send update successful message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send update successful message": {
+      "main": [
+        []
+      ]
+    },
+    "Update Name": {
+      "main": [
+        [
+          {
+            "node": "Send update successful message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Archive page": {
+      "main": [
+        [
+          {
+            "node": "Send delete successful message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many database pages": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Archive page",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send delete fail message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All Data": {
+      "main": [
+        [
+          {
+            "node": "QueryItems1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get All Items for Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All Items for Reminder": {
+      "main": [
+        [
+          {
+            "node": "Process Reminders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Reminders": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Send reminder message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send reminder message": {
+      "main": [
+        []
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Update a database page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "0dd7135e-b903-4268-a029-31fb09fb795c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "23aaaebc4a00cd4abf1f8d10a398311237a5ed1db6a608d5ea30a1b8bceaa819"
+  },
+  "id": "R2E57xC161QAxSHo",
+  "tags": []
+}

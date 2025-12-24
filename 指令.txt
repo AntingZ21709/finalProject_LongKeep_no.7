@@ -1,0 +1,13 @@
+docker compose up -d
+
+docker compose down
+
+ngrok http 5678
+
+1.做Ai影片
+2.修改好ppt
+3.讀公式與整理簡報
+
+
+cloudflared tunnel --url http://localhost:5678
+

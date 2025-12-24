@@ -1,0 +1,66 @@
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Asia/Taipei
+      - N8N_COMMUNITY_PACKAGES_ENABLED=true
+      - WEBHOOK_URL=https://51af3efa7fc2.ngrok-free.app
+    volumes:
+      - n8n_storage:/home/node/.n8n
+
+
+volumes:
+  n8n_storage:
+
+
+
+
+# version: "3.8"
+
+# volumes:
+#   n8n_storage:
+
+# services:
+#   n8n:
+#     image: n8nio/n8n:latest
+#     container_name: finalproject-n8n-1
+#     restart: always
+#     ports:
+#       - "5678:5678"  # 宿主機 5678 映射到容器 5678
+#     environment:
+#       - GENERIC_TIMEZONE=Asia/Taipei
+#       - TZ=Asia/Taipei
+#       - N8N_COMMUNITY_PACKAGES_ENABLED=true
+#       - WEBHOOK_URL=https://hyperhilariously-unproportioned-gregoria.ngrok-free.dev/
+#     volumes:
+#       - n8n_storage:/home/node/.n8n
+
+#   ngrok:
+#     image: wernight/ngrok
+#     depends_on:
+#       - n8n
+#     environment:
+#       - NGROK_PORT=n8n:5678         # 指向 n8n 容器的 5678 端口
+#       - NGROK_AUTHTOKEN=<376K1NNHj1vReR86B5eYU3RxaFy_3AhQxeoBzdfgzmMn5Sap9>  # 可選，避免免費限制
+
+# version: "3.8"
+
+# volumes:
+#   n8n_storage:
+
+# services:
+#   n8n:
+#     image: n8nio/n8n:latest
+#     restart: always
+#     ports:
+#       - "127.0.0.1:5678:5678"
+#     environment:
+#       - GENERIC_TIMEZONE=Asia/Taipei
+#       - TZ=Asia/Taipei
+#       - N8N_COMMUNITY_PACKAGES_ENABLED=true
+#       - WEBHOOK_URL=https://a6e62eeec261.ngrok-free.app/
+#     volumes:
+#       - n8n_storage:/home/node/.n8n
